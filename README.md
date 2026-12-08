@@ -8,7 +8,7 @@ Free, open-source, multi-country VPN toolkit with a ProtonVPN-inspired UI. No Wi
 |---|---|
 | 0. Repo scaffold | done |
 | 1. Server toolkit (Xray installer + 10-node generator, USA included) | done |
-| 2. Client backend (local proxy, node switch, REST API) | pending |
+| 2. Client backend (local proxy, node switch, REST API) | done |
 | 3. ProtonVPN-style dashboard | pending |
 | 4. Smoke tests + docs | pending |
 | 5. Optional launcher/packaging | pending |
@@ -36,6 +36,16 @@ tests/    smoke checks
 1. On each VPS, run `bash install-xray.sh www.microsoft.com 443` as root. It prints a client JSON blob and saves it to `/root/aegis-client.json`.
 2. Copy `server/nodes.example.json` to `server/nodes.json` and paste each server's blob into that node's `client` field.
 3. Run `python server/gen-nodes.py` to produce `client/nodes.json` (gitignored). Use `--dry-run` to test without servers.
+
+## Client usage
+
+```bash
+python client/aegis.py                 # backend at http://127.0.0.1:8750
+python client/aegis.py --no-system-proxy
+set XRAY_BIN=C:\path\to\xray.exe       # or place xray in client/bin/
+```
+
+The backend exposes `/api/status`, `/api/nodes`, `/api/connect`, `/api/disconnect`, and `/api/system-proxy`. Local proxy ports: SOCKS5 `1080`, HTTP `1081`.
 
 ## Cost note
 
