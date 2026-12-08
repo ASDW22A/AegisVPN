@@ -2,16 +2,16 @@
 
 ## Latest step
 
-**Step 0 — Repo scaffold (DONE).** Created the repository, README, license, ignore rules, and this progress file. Initial commit pushed to GitHub.
+**Step 1 — Server toolkit (DONE).** Added `server/install-xray.sh` (VLESS + TLS + REALITY on 443, systemd, firewall, prints client JSON), `server/gen-nodes.py` (10-country manifest, USA enforced), and `server/nodes.example.json`. Verified with `python server/gen-nodes.py --dry-run` → 10 nodes, US first. Pushed to GitHub.
 
 ## Next action
 
-**Step 1 — Server toolkit.** Write `server/install-xray.sh` (one-shot Xray + REALITY deploy over SSH) and `server/gen-nodes.py` (generates a 10-country manifest including USA, with UUIDs and shortIds). Add `server/nodes.example.json`. Commit and push.
+**Step 2 — Client backend.** Write `client/aegis.py`: load `client/nodes.json`, generate a per-node Xray client config, launch Xray as a local SOCKS5/HTTP proxy, switch nodes, expose a small REST API for the UI, and add a system-proxy helper. Commit and push.
 
 ## Step log
 
 - [x] Step 0 — Repo scaffold + initial push
-- [ ] Step 1 — Server toolkit (installer + node generator, USA included)
+- [x] Step 1 — Server toolkit (installer + node generator, USA included)
 - [ ] Step 2 — Client backend (local proxy, node switching, REST API)
 - [ ] Step 3 — ProtonVPN-style dashboard
 - [ ] Step 4 — Smoke tests + README + progress update
