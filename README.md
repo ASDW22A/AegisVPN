@@ -10,7 +10,7 @@ Free, open-source, multi-country VPN toolkit with a ProtonVPN-inspired UI. No Wi
 | 1. Server toolkit (Xray installer + 10-node generator, USA included) | done |
 | 2. Client backend (local proxy, node switch, REST API) | done |
 | 3. ProtonVPN-style dashboard | done |
-| 4. Smoke tests + docs | pending |
+| 4. Smoke tests + docs | done |
 | 5. Optional launcher/packaging | pending |
 
 See [PROGRESS.md](PROGRESS.md) for the exact current step and next action.
@@ -35,21 +35,39 @@ tests/    smoke checks
 
 1. On each VPS, run `bash install-xray.sh www.microsoft.com 443` as root. It prints a client JSON blob and saves it to `/root/aegis-client.json`.
 2. Copy `server/nodes.example.json` to `server/nodes.json` and paste each server's blob into that node's `client` field.
-3. Run `python server/gen-nodes.py` to produce `client/nodes.json` (gitignored). Use `--dry-run` to test without servers.
+3. Run `python server/gen_nodes.py` to produce `client/nodes.json` (gitignored). Use `--dry-run` to test without servers.
 
-## Client usage
+## Quick start
 
 ```bash
-python client/aegis.py                 # backend at http://127.0.0.1:8750
-python client/aegis.py --no-system-proxy
-set XRAY_BIN=C:\path\to\xray.exe       # or place xray in client/bin/
+# 1. generate a node manifest (offline demo with placeholder keys)
+python server/gen_nodes.py --dry-run
+
+# 2. install Xray on the client machine
+#    Windows: download xray.exe into client/bin/
+#    Linux/macOS: bash -c "$(curl -fsSL https://github.com/XTLS/Xray-core/install.sh)"
+
+# 3. start the backend
+python client/aegis.py                 # http://127.0.0.1:8750
+# or: python client/aegis.py --no-system-proxy
+# or: set XRAY_BIN=C:\path\to\xray.exe
+
+# 4. open http://127.0.0.1:8750, pick a country, press CONNECT
 ```
 
-The backend exposes `/api/status`, `/api/nodes`, `/api/connect`, `/api/disconnect`, and `/api/system-proxy`. Local proxy ports: SOCKS5 `1080`, HTTP `1081`.
+The backend exposes `/api/status`, `/api/nodes`, `/api/connect`, `/api/disconnect`, and `/api/system-proxy`. Local proxy ports: SOCKS5 `1080`, HTTP `1081`. No TUN device and no admin rights are needed.
+
+## Verification
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Five offline checks: 10 nodes with USA mandatory, client config shape, REST API responses, and UI assets. No VPS or Xray binary required.
 
 ## Cost note
 
-The software is free. Running nodes requires VPS instances; free/low-cost provider options are documented in the server step. No servers are bundled with this repo.
+The software is free. Running nodes requires VPS instances. Low-cost options: Oracle Cloud Always Free, Google Cloud free tier, AWS Lightsail trial, Hetzner, OVH. No servers are bundled with this repo.
 
 ## License
 

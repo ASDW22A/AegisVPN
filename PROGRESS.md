@@ -2,11 +2,11 @@
 
 ## Latest step
 
-**Step 3 — ProtonVPN-style dashboard (DONE).** Added `ui/index.html`, `ui/styles.css`, `ui/app.js`: dark navy/purple layout, shield branding, globe panel, large circular Connect button, country list with flags and search, live status pill, proxy info cards, system-proxy toggle. All controls wired to the Step 2 REST API. Verified the backend serves `/`, `/styles.css`, `/app.js`, `/api/status`, `/api/nodes` with HTTP 200. Pushed to GitHub.
+**Step 4 — Smoke tests + docs (DONE).** Added `tests/test_smoke.py` (5 offline tests: 10 nodes with USA mandatory, client config shape, REST API, UI assets). Renamed `gen-nodes.py` → `gen_nodes.py` so it imports cleanly. README now has a full quick start and verification command. `python -m unittest discover -s tests -v` → 5 tests OK. Pushed to GitHub.
 
 ## Next action
 
-**Step 4 — Smoke tests + docs.** Add `tests/smoke_test.py` covering node generation (10 nodes, USA mandatory), client config shape, and API endpoints. Update README with full run instructions. Update this progress file. Commit and push.
+**Step 5 — One-click launcher.** Add `start.cmd` (Windows) and `start.sh` (Linux/macOS) that generate the manifest if missing, start `client/aegis.py`, and open the dashboard in a browser. Commit and push.
 
 ## Step log
 
@@ -14,7 +14,7 @@
 - [x] Step 1 — Server toolkit (installer + node generator, USA included)
 - [x] Step 2 — Client backend (local proxy, node switching, REST API)
 - [x] Step 3 — ProtonVPN-style dashboard
-- [ ] Step 4 — Smoke tests + README + progress update
+- [x] Step 4 — Smoke tests + README + progress update
 - [ ] Step 5 — Optional launcher/packaging
 
 ## Decisions locked

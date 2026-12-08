@@ -134,7 +134,7 @@ class Aegis:
     def _load_nodes(self) -> list[dict]:
         if not NODES_FILE.exists():
             raise SystemExit(
-                f"missing {NODES_FILE}. Run: python server/gen-nodes.py --dry-run"
+                f"missing {NODES_FILE}. Run: python server/gen_nodes.py --dry-run"
             )
         data = json.loads(NODES_FILE.read_text(encoding="utf-8"))
         return data.get("nodes", [])
