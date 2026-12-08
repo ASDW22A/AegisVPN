@@ -17,6 +17,11 @@ server/nodes.local.json
 client/config.json
 client/nodes.json
 
+# PyInstaller build output (the finished exe is kept at repo root)
+build/
+dist/
+*.spec
+
 # Logs and OS noise
 *.log
 .DS_Store
