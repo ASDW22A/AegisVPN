@@ -13,7 +13,7 @@ node_modules/
 *.key
 *.pem
 server/nodes.json
-server/nodes.*.json
+server/nodes.local.json
 client/config.json
 client/nodes.json
 

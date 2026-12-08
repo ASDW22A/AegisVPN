@@ -1,0 +1,14 @@
+{
+  "nodes": [
+    { "country": "US", "name": "United States", "host": "us1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "CA", "name": "Canada", "host": "ca1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "GB", "name": "United Kingdom", "host": "gb1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "DE", "name": "Germany", "host": "de1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "NL", "name": "Netherlands", "host": "nl1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "FR", "name": "France", "host": "fr1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "SE", "name": "Sweden", "host": "se1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "JP", "name": "Japan", "host": "jp1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "SG", "name": "Singapore", "host": "sg1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" },
+    { "country": "AU", "name": "Australia", "host": "au1.example.com", "user": "root", "ssh_port": 22, "sni": "www.microsoft.com", "dest": "www.microsoft.com:443" }
+  ]
+}
