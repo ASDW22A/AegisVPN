@@ -9,7 +9,7 @@ Free, open-source, multi-country VPN toolkit with a ProtonVPN-inspired UI. No Wi
 | 0. Repo scaffold | done |
 | 1. Server toolkit (Xray installer + 10-node generator, USA included) | done |
 | 2. Client backend (local proxy, node switch, REST API) | done |
-| 3. ProtonVPN-style dashboard | pending |
+| 3. ProtonVPN-style dashboard | done |
 | 4. Smoke tests + docs | pending |
 | 5. Optional launcher/packaging | pending |
 
