@@ -326,6 +326,8 @@ def deploy_node(paramiko, spec: dict) -> dict:
         raise ValueError(f"unsupported country: {country}")
     user = str(spec.get("user") or "root").strip()
     ssh_port = int(spec.get("ssh_port") or 22)
+    vpn_port = int(spec.get("port") or 443)
+    public_address = str(spec.get("public_address") or "").strip()
     client = paramiko.SSHClient()
     client.load_system_host_keys()
     client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
@@ -341,7 +343,7 @@ def deploy_node(paramiko, spec: dict) -> dict:
             remote.write(INSTALLER)
         sftp.close()
         _stdin, stdout, stderr = client.exec_command(
-            "bash /tmp/aegis-install.sh www.microsoft.com 443", timeout=240
+            f"bash /tmp/aegis-install.sh www.microsoft.com {vpn_port}", timeout=240
         )
         out = stdout.read().decode(errors="replace")
         err = stderr.read().decode(errors="replace")
@@ -358,6 +360,9 @@ def deploy_node(paramiko, spec: dict) -> dict:
                 continue
     if blob is None:
         raise RuntimeError(f"deploy failed: {(err or out)[-600:]}")
+    blob["port"] = vpn_port
+    if public_address:
+        blob["address"] = public_address
     return {
         "id": country.lower(),
         "country": country,
@@ -537,6 +542,8 @@ class App:
                 "host": parts[1],
                 "user": parts[2] if len(parts) > 2 else "root",
                 "password": parts[3] if len(parts) > 3 else "",
+                "port": parts[4] if len(parts) > 4 else 443,
+                "public_address": parts[5] if len(parts) > 5 else "",
             }
             try:
                 results.append({"line": text, "node": self.add_node(spec)})
@@ -611,8 +618,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-
 <div class="connect-wrap"><button id="connectBtn" class="connect-btn">CONNECT</button><div class="connect-meta" id="connectMeta">Add a server, then connect</div></div></div>
 <div class="cards"><div class="card"><span>Protocol</span><strong>VLESS / REALITY</strong></div><div class="card"><span>Local SOCKS5</span><strong id="socksAddr">127.0.0.1:1080</strong></div><div class="card"><span>Local HTTP</span><strong id="httpAddr">127.0.0.1:1081</strong></div></div></section>
 <section class="view" id="view-servers"><div class="topbar"><div><h1>Servers</h1><p class="sub">Add VPS nodes — the app installs Xray for you.</p></div></div>
-<div class="panel"><h3>Add one server</h3><div class="grid"><div><label>Country</label><select id="fCountry"></select></div><div><label>Host / IP</label><input id="fHost" placeholder="1.2.3.4"></div><div><label>SSH user</label><input id="fUser" value="root"></div><div><label>SSH port</label><input id="fPort" value="22"></div><div><label>Password (or leave blank for key)</label><input id="fPass" type="password"></div><div><label>SSH key path (optional)</label><input id="fKey" placeholder="C:\keys\id_rsa"></div></div><div style="margin-top:14px"><button class="btn" id="addBtn">Deploy this server</button></div></div>
-<div class="panel"><h3>Deploy many at once</h3><textarea id="bulk" placeholder="US|1.2.3.4|root|password&#10;DE|5.6.7.8|root|password&#10;JP|9.10.11.12|root|password"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="bulkBtn">Deploy all</button><span class="hint">One line per server: country | host | user | password</span></div><div class="result" id="bulkResult"></div></div>
+<div class="panel"><h3>Add one server</h3><div class="grid"><div><label>Country</label><select id="fCountry"></select></div><div><label>SSH host / IP</label><input id="fHost" placeholder="1.2.3.4"></div><div><label>SSH user</label><input id="fUser" value="root"></div><div><label>SSH port</label><input id="fPort" value="22"></div><div><label>Password (or blank for key)</label><input id="fPass" type="password"></div><div><label>SSH key path (optional)</label><input id="fKey" placeholder="C:\keys\id_rsa"></div><div><label>VPN port</label><input id="fVpnPort" value="443"></div><div><label>Public address (NAT/IPv6 override)</label><input id="fPublic" placeholder="blank = auto-detect"></div></div><div style="margin-top:14px"><button class="btn" id="addBtn">Deploy this server</button></div></div>
+<div class="panel"><h3>Deploy many at once</h3><textarea id="bulk" placeholder="US|1.2.3.4|root|password|443|&#10;DE|5.6.7.8|root|password|443|&#10;JP|9.10.11.12|root|password|8443|shared.example.net"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="bulkBtn">Deploy all</button><span class="hint">country | ssh host | user | password | vpn port | public address (last two optional)</span></div><div class="result" id="bulkResult"></div></div>
 <div class="panel"><h3>Your nodes</h3><div id="nodeRows"></div></div></section>
 <section class="view" id="view-settings"><div class="topbar"><div><h1>Settings</h1><p class="sub">App components and local proxy.</p></div></div>
 <div class="panel"><h3>Bootstrap</h3><div class="result" id="bootInfo"></div></div>
@@ -631,7 +638,7 @@ async function refresh(){try{state.status=await api("/api/status");updateStatus(
 $("connectBtn").onclick=async()=>{if(state.busy)return;state.busy=true;$("connectBtn").disabled=true;try{if(state.status?.connected){await api("/api/disconnect",{method:"POST",body:"{}"});toast("Disconnected")}else{if(!state.selected)throw new Error("Add a server first");await api("/api/connect",{method:"POST",body:JSON.stringify({id:state.selected})});toast("Connected")}await refresh()}catch(e){toast(e.message,true)}finally{state.busy=false;$("connectBtn").disabled=false}};
 async function setProxy(on){try{const r=await api("/api/system-proxy",{method:"POST",body:JSON.stringify({enabled:on})});toast(r.ok?"System proxy updated":"Not supported on this system",!r.ok)}catch(e){toast(e.message,true)}}
 $("sysProxy").onchange=e=>setProxy(e.target.checked);$("sysProxySide").onchange=e=>{$("sysProxy").checked=e.target.checked;setProxy(e.target.checked)};
-$("addBtn").onclick=async()=>{const b=$("addBtn");b.disabled=true;try{const spec={country:$("fCountry").value,host:$("fHost").value,user:$("fUser").value,ssh_port:$("fPort").value,password:$("fPass").value,key_path:$("fKey").value};const n=await api("/api/add-node",{method:"POST",body:JSON.stringify(spec)});toast(`${n.name} deployed`);$("fHost").value="";$("fPass").value="";await loadAll()}catch(e){toast(e.message,true)}finally{b.disabled=false}};
+$("addBtn").onclick=async()=>{const b=$("addBtn");b.disabled=true;try{const spec={country:$("fCountry").value,host:$("fHost").value,user:$("fUser").value,ssh_port:$("fPort").value,password:$("fPass").value,key_path:$("fKey").value,port:$("fVpnPort").value,public_address:$("fPublic").value};const n=await api("/api/add-node",{method:"POST",body:JSON.stringify(spec)});toast(`${n.name} deployed`);$("fHost").value="";$("fPass").value="";await loadAll()}catch(e){toast(e.message,true)}finally{b.disabled=false}};
 $("bulkBtn").onclick=async()=>{const b=$("bulkBtn");b.disabled=true;try{const lines=$("bulk").value.split(/\r?\n/);const r=await api("/api/deploy-bulk",{method:"POST",body:JSON.stringify({lines})});$("bulkResult").textContent=r.map(x=>x.error?`✕ ${x.line} → ${x.error}`:`✓ ${x.node.name} (${x.node.host})`).join("\n");toast(`Deployed ${r.filter(x=>x.node).length}/${r.length}`);await loadAll()}catch(e){toast(e.message,true)}finally{b.disabled=false}};
 $("search").oninput=renderNodes;
 document.querySelectorAll(".nav-item").forEach(item=>item.onclick=()=>{document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));item.classList.add("active");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+item.dataset.view).classList.add("active")});

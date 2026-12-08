@@ -34,9 +34,13 @@ python -m unittest discover -s tests -v
 
 The `server/`, `client/`, `ui/`, and `tests/` folders are the earlier modular build, kept as source and test coverage. You do not need them to run the app — everything is in `AegisVPN.py`.
 
+## Free VPS, no credit card
+
+See [FREE-VPS.md](FREE-VPS.md) for the current no-card options, which ones actually deliver a root shell with a usable IPv4, and the exact values to paste into the Servers tab. The app supports NAT ports and IPv6-only nodes via the **VPN port** and **Public address** fields.
+
 ## Cost note
 
-The software is free. Running nodes requires VPS instances (Oracle Always Free, Google Cloud free tier, Hetzner, OVH, etc.). No servers are bundled.
+The software is free. Running nodes requires VPS instances. No servers are bundled.
 
 ## License
 

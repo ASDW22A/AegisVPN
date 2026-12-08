@@ -2,11 +2,11 @@
 
 ## Latest step
 
-**Step 7 — Standalone exe (DONE).** Built `AegisVPN.exe` (14.6 MB, PyInstaller onefile, no console) from the single-file app and committed it at the repo root. Verified the exe boots, serves `/api/bootstrap` with `xray: true, paramiko: true`, and downloads Xray into `~/.aegisvpn/bin/` on first run. `start.cmd` prefers the exe automatically.
+**Step 8 — Free VPS guide + NAT/IPv6 support (DONE).** Added `FREE-VPS.md` with researched no-credit-card options (RackNerd giveaway, freevps.it.com, vpsfree.io, NeoHeberg, Simafri, vyce) and the exact field values to paste into the app. Added **VPN port** and **Public address** fields to the Servers tab so NAT and IPv6-only free VPS nodes work; bulk format extended to `country|host|user|password|port|public_address`. Rebuilt the exe.
 
 ## Next action
 
-**None — app complete.** Double-click `AegisVPN.exe` (Windows) or run `python AegisVPN.py`, open the Servers tab, add VPS nodes, then connect from the Dashboard.
+**None — app complete.** Double-click `AegisVPN.exe` (Windows) or run `python AegisVPN.py`, open the Servers tab, add a free VPS from `FREE-VPS.md`, then connect from the Dashboard.
 
 ## Step log
 
@@ -18,6 +18,7 @@
 - [x] Step 5 — One-click launcher/packaging
 - [x] Step 6 — All-in-one single-file app
 - [x] Step 7 — Standalone Windows exe
+- [x] Step 8 — Free VPS guide + NAT/IPv6 node support
 
 ## Decisions locked
 
