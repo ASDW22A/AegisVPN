@@ -11,7 +11,7 @@ Free, open-source, multi-country VPN toolkit with a ProtonVPN-inspired UI. No Wi
 | 2. Client backend (local proxy, node switch, REST API) | done |
 | 3. ProtonVPN-style dashboard | done |
 | 4. Smoke tests + docs | done |
-| 5. Optional launcher/packaging | pending |
+| 5. One-click launcher | done |
 
 See [PROGRESS.md](PROGRESS.md) for the exact current step and next action.
 
@@ -54,6 +54,8 @@ python client/aegis.py                 # http://127.0.0.1:8750
 
 # 4. open http://127.0.0.1:8750, pick a country, press CONNECT
 ```
+
+Or just run `start.cmd` (Windows) / `bash start.sh` (Linux/macOS) — it does steps 1, 3, and 4 for you.
 
 The backend exposes `/api/status`, `/api/nodes`, `/api/connect`, `/api/disconnect`, and `/api/system-proxy`. Local proxy ports: SOCKS5 `1080`, HTTP `1081`. No TUN device and no admin rights are needed.
 

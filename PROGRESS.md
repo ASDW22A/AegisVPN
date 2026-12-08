@@ -2,11 +2,11 @@
 
 ## Latest step
 
-**Step 4 — Smoke tests + docs (DONE).** Added `tests/test_smoke.py` (5 offline tests: 10 nodes with USA mandatory, client config shape, REST API, UI assets). Renamed `gen-nodes.py` → `gen_nodes.py` so it imports cleanly. README now has a full quick start and verification command. `python -m unittest discover -s tests -v` → 5 tests OK. Pushed to GitHub.
+**Step 5 — One-click launcher (DONE).** Added `start.cmd` (Windows) and `start.sh` (Linux/macOS): generate the manifest if missing, open the dashboard, start the backend. All planned steps are complete and pushed.
 
 ## Next action
 
-**Step 5 — One-click launcher.** Add `start.cmd` (Windows) and `start.sh` (Linux/macOS) that generate the manifest if missing, start `client/aegis.py`, and open the dashboard in a browser. Commit and push.
+**None — build complete.** To go live: provision 10 VPS nodes, run `server/install-xray.sh` on each, paste the printed client blobs into `server/nodes.json`, run `python server/gen_nodes.py`, install Xray on the client, then run `start.cmd` / `start.sh`.
 
 ## Step log
 
@@ -15,7 +15,7 @@
 - [x] Step 2 — Client backend (local proxy, node switching, REST API)
 - [x] Step 3 — ProtonVPN-style dashboard
 - [x] Step 4 — Smoke tests + README + progress update
-- [ ] Step 5 — Optional launcher/packaging
+- [x] Step 5 — One-click launcher/packaging
 
 ## Decisions locked
 
