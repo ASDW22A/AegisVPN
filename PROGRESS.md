@@ -2,11 +2,11 @@
 
 ## Latest step
 
-**Step 6 — All-in-one app (DONE).** Replaced the multi-script workflow with a single file, `AegisVPN.py`. It embeds the ProtonVPN-style dashboard, auto-downloads Xray, auto-installs paramiko, deploys VPS nodes over SSH from the UI (single + bulk), manages node state in `~/.aegisvpn/state.json`, and runs the local proxy. Launchers now start this one file. Verified: compile OK, all API endpoints respond, connect/disconnect cycle works with a stub Xray. Pushed to GitHub.
+**Step 7 — Standalone exe (DONE).** Built `AegisVPN.exe` (14.6 MB, PyInstaller onefile, no console) from the single-file app and committed it at the repo root. Verified the exe boots, serves `/api/bootstrap` with `xray: true, paramiko: true`, and downloads Xray into `~/.aegisvpn/bin/` on first run. `start.cmd` prefers the exe automatically.
 
 ## Next action
 
-**None — app complete.** Run `start.cmd` (Windows) or `python AegisVPN.py`, open the Servers tab, add VPS nodes, then connect from the Dashboard.
+**None — app complete.** Double-click `AegisVPN.exe` (Windows) or run `python AegisVPN.py`, open the Servers tab, add VPS nodes, then connect from the Dashboard.
 
 ## Step log
 
@@ -17,6 +17,7 @@
 - [x] Step 4 — Smoke tests + README + progress update
 - [x] Step 5 — One-click launcher/packaging
 - [x] Step 6 — All-in-one single-file app
+- [x] Step 7 — Standalone Windows exe
 
 ## Decisions locked
 

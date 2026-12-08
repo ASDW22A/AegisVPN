@@ -4,7 +4,7 @@ One file, one command. `AegisVPN.py` contains the dashboard, the VPN backend, th
 
 ## Run it
 
-- **Windows:** double-click `AegisVPN.exe` (if present) or `start.cmd`
+- **Windows:** double-click `AegisVPN.exe` (included in the repo) or `start.cmd`
 - **Any OS:** `python AegisVPN.py` or `bash start.sh`
 
 The dashboard opens at `http://127.0.0.1:8750` automatically.
