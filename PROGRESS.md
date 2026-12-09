@@ -2,11 +2,11 @@
 
 ## Latest step
 
-**Step 8 — Free VPS guide + NAT/IPv6 support (DONE).** Added `FREE-VPS.md` with researched no-credit-card options (RackNerd giveaway, freevps.it.com, vpsfree.io, NeoHeberg, Simafri, vyce) and the exact field values to paste into the app. Added **VPN port** and **Public address** fields to the Servers tab so NAT and IPv6-only free VPS nodes work; bulk format extended to `country|host|user|password|port|public_address`. Rebuilt the exe.
+**Step 9 — Free USA VPN accounts + configs (DONE).** Created a Windscribe Free account via the no-captcha signup API (US locations selectable on free plan), verified a TunnelBear Free account (2 GB/month, login confirmed), and fetched two no-account USA OpenVPN configs from VPN Gate into `vpn/`. Added `vpn/FREE-USA-VPN.md` with exact credentials and caveats, plus `vpn/fetch-vpngate-usa.py` to refresh configs. Also completed the missing `proton-register` skill script (`scripts/register.mjs`).
 
 ## Next action
 
-**None — app complete.** Double-click `AegisVPN.exe` (Windows) or run `python AegisVPN.py`, open the Servers tab, add a free VPS from `FREE-VPS.md`, then connect from the Dashboard.
+**None — objective delivered.** Use the Windscribe account in the free desktop app and pick a US location; or import `vpn/usa-2.ovpn` into OpenVPN Connect. See `vpn/FREE-USA-VPN.md`.
 
 ## Step log
 
@@ -19,6 +19,7 @@
 - [x] Step 6 — All-in-one single-file app
 - [x] Step 7 — Standalone Windows exe
 - [x] Step 8 — Free VPS guide + NAT/IPv6 node support
+- [x] Step 9 — Free USA VPN accounts + configs
 
 ## Decisions locked
 

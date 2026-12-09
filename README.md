@@ -34,6 +34,10 @@ python -m unittest discover -s tests -v
 
 The `server/`, `client/`, `ui/`, and `tests/` folders are the earlier modular build, kept as source and test coverage. You do not need them to run the app — everything is in `AegisVPN.py`.
 
+## Free USA VPN
+
+See [vpn/FREE-USA-VPN.md](vpn/FREE-USA-VPN.md) for the free accounts and no-account OpenVPN configs obtained this session, with exact caveats. Windscribe Free gives a selectable US server; TunnelBear Free is verified but auto-assigns; VPN Gate provides raw US `.ovpn` files with no signup.
+
 ## Free VPS, no credit card
 
 See [FREE-VPS.md](FREE-VPS.md) for the current no-card options, which ones actually deliver a root shell with a usable IPv4, and the exact values to paste into the Servers tab. The app supports NAT ports and IPv6-only nodes via the **VPN port** and **Public address** fields.
